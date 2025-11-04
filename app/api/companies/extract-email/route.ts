@@ -38,8 +38,8 @@ export async function POST(request: NextRequest) {
 
       // Email'leri temizle ve filtrele
       const validEmails = emails
-        .map((email) => email.toLowerCase().trim())
-        .filter((email) => {
+        .map((email: string) => email.toLowerCase().trim())
+        .filter((email: string) => {
           // Görsel/sistem email'lerini filtrele
           const excludePatterns = [
             'example.com',
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
           return !excludePatterns.some((pattern) => email.includes(pattern));
         })
         // Tekrarları kaldır
-        .filter((email, index, self) => self.indexOf(email) === index)
+        .filter((email: string, index: number, self: string[]) => self.indexOf(email) === index)
         // En fazla 5 email döndür
         .slice(0, 5);
 
